@@ -1,0 +1,57 @@
+{
+  "name": "webm-opus-to-ogg",
+  "version": "0.1.0",
+  "description": "Rewrap a browser MediaRecorder WebM/Opus recording as Ogg/Opus, without re-encoding or ffmpeg, so Telegram sendVoice accepts it.",
+  "keywords": [
+    "webm",
+    "ogg",
+    "opus",
+    "mediarecorder",
+    "telegram",
+    "sendvoice",
+    "audio",
+    "container",
+    "remux",
+    "voice-note"
+  ],
+  "license": "MIT",
+  "author": "Kaamchor Solutions <hello@bekaamchor.com>",
+  "homepage": "https://github.com/Kaamchor-Solutions/webm-opus-to-ogg#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Kaamchor-Solutions/webm-opus-to-ogg.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Kaamchor-Solutions/webm-opus-to-ogg/issues"
+  },
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "npm run typecheck && vitest run",
+    "prepublishOnly": "npm test && npm run build"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3",
+    "vitest": "^4.1.12"
+  }
+}
